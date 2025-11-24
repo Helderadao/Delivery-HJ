@@ -1,0 +1,281 @@
+<div class="container-fluid p-0">
+
+  <!-- TOPO -->
+  <div class="row mb-3 align-items-center">
+    <div class="col">
+      <h3 class="page-title">Editar perfil</h3>
+    </div>
+    <div class="col-auto text-end">
+             <button class="btn shadow-sm" onclick="window.history.back()">
+            <i class="align-middle" data-feather="arrow-left">&nbsp;</i> Voltar
+        </button>
+    </div>
+  </div>
+
+  <!-- CARD PRINCIPAL -->
+  <div class="card flex-fill">
+    <div class="card-header bg-gradient-dark">
+      <div class="tabs-to-dropdown">
+        <!-- NAV TABS -->
+        <ul class="nav nav-pills nav-fill mb-0" id="editProfileTabs" role="tablist">
+          <li class="nav-item">
+            <a class="nav-link active" id="tab-info" data-bs-toggle="pill" href="#tab-content-info" role="tab"
+              aria-controls="tab-content-info" aria-selected="true">
+              Informações pessoais
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="tab-about" data-bs-toggle="pill" href="#tab-content-about" role="tab"
+              aria-controls="tab-content-about" aria-selected="false">
+              Sobre si
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="tab-security" data-bs-toggle="pill" href="#tab-content-security" role="tab"
+              aria-controls="tab-content-security" aria-selected="false">
+              Gestão da Conta
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="tab-content" id="editProfileTabsContent">
+
+        <!-- TAB 1: INFORMAÇÕES PESSOAIS -->
+        <div class="tab-pane fade show active" id="tab-content-info" role="tabpanel" aria-labelledby="tab-info">
+          <div class="mb-4">
+            <h4>Editar as minhas informações</h4>
+            <p class="text-muted mb-0">Atualize os seus dados pessoais. Os campos marcados com * são obrigatórios.</p>
+          </div>
+
+          <!-- Formulário -->
+          <form action="editar_admin.php" method="post" enctype="multipart/form-data" class="row g-3 needs-validation"
+            novalidate>
+
+
+            <div class="col-md-6">
+              <label for="first_name" class="form-label">Primeiro Nome <span class="text-danger">*</span></label>
+              <input type="text" minlength="3" maxlength="25" class="form-control" id="first_name" name="first_name"
+                required value="Helder">
+              <div class="invalid-feedback">Informe o primeiro nome.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="second_name" class="form-label">Segundo Nome</label>
+              <input type="text" maxlength="25" class="form-control" id="second_name" name="second_name"
+                value="Gabriel">
+            </div>
+
+            <div class="col-md-6">
+              <label for="email" class="form-label">E-mail <span class="text-danger">*</span></label>
+              <input type="email" maxlength="60" class="form-control" id="email" name="email" required
+                value="helder@deliveryhj.com">
+              <div class="invalid-feedback">Insira um e-mail válido!</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="tel" class="form-label">Telefone</label>
+              <input type="tel" maxlength="18" class="form-control" id="tel" name="tel" value="+244 999 000 111">
+            </div>
+
+            <div class="col-md-6">
+              <label for="cargo" class="form-label">Cargo / Papel <span class="text-danger">*</span></label>
+              <select class="form-control" id="cargo" name="cargo" required>
+                <option disabled>Selecione o cargo...</option>
+                <option selected>Administrador</option>
+                <option>Editor</option>
+              </select>
+              <div class="invalid-feedback">Selecione o cargo!</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="genero" class="form-label">Gênero</label>
+              <select class="form-control" id="genero" name="genero">
+                <option value="">Selecione...</option>
+                <option selected>Masculino</option>
+                <option>Feminino</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="data_nasc" class="form-label">Data de Nascimento</label>
+              <input type="date" id="data_nasc" name="data_nasc" class="form-control" value="1998-06-22">
+            </div>
+
+            <div class="col-md-6">
+              <label for="status" class="form-label">Status</label>
+              <select class="form-control" id="status" name="status">
+                <option selected>Ativo</option>
+                <option>Inativo</option>
+              </select>
+            </div>
+
+
+            <div class="col-md-12 text-end mt-4">
+              <button class="btn btn-primary w-25" type="submit">Salvar Alterações</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 2: SOBRE SI -->
+        <div class="tab-pane fade" id="tab-content-about" role="tabpanel" aria-labelledby="tab-about">
+          <h4>Editar o meu perfil</h4>
+          <p class="text-muted">Atualize sua biografia e foto de perfil.</p>
+          <form class="row g-3">
+            <div class="col-lg-8">
+              <div class="mb-3">
+                <label class="form-label">Informação biográfica</label>
+                <textarea class="form-control" rows="5" placeholder="Partilhe um pouco sobre você..."></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Imagem de perfil</label>
+                <input type="file" accept="image/*" class="form-control" id="logoUpload">
+              </div>
+            </div>
+            <div class="col-4 text-center" style="display: flex; flex-direction: column; row-gap: 10px;">
+              <!-- Upload da Logo -->
+              <img id="logoPreview" src="../assets/img/avatar/avatar.png" class="img-fluid" alt="Logo Preview"
+                style="height: 200px;">
+              <button class="btn btn-danger">Remover foto</button>
+            </div>
+            <div class="col-12 text-start mt-4">
+              <button class="btn btn-primary">Guardar alterações</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 3: GESTÃO DE CONTA -->
+        <div class="tab-pane fade" id="tab-content-security" role="tabpanel" aria-labelledby="tab-security">
+          <h4>Alterar palavra-passe</h4>
+          <p class="text-muted">Por segurança, sua nova palavra-passe deve ter pelo menos 8 caracteres.</p>
+          <form class="row g-3">
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label class="form-label">Antiga palavra-passe</label>
+                <input type="password" class="form-control" placeholder="Digite a atual" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Nova palavra-passe</label>
+                <input type="password" class="form-control" placeholder="Digite a nova" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Confirmar nova palavra-passe</label>
+                <input type="password" class="form-control" placeholder="Repita a nova senha" required>
+              </div>
+              <button class="btn btn-primary mt-2">Guardar alterações</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<script>
+  // Preview da logo
+  document.getElementById('logoUpload').addEventListener('change', function (event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = e => document.getElementById('logoPreview').src = e.target.result;
+      reader.readAsDataURL(file);
+    }
+  });
+</script>
+
+<style>
+  /* ========== BASE GERAL ========== */
+  * {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* ========== MODO ESCURO ========== */
+  body.dark-mode {
+    background-color: #121212 !important;
+    color: #f1f1f1 !important;
+  }
+
+  body.dark-mode .card,
+  body.dark-mode .list-group-item {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    border-color: #333 !important;
+  }
+
+  body.dark-mode .card-header {
+    background-color: #232323 !important;
+    color: #fff !important;
+  }
+
+  body.dark-mode input,
+  body.dark-mode select,
+  body.dark-mode textarea {
+    background-color: #1a1a1a !important;
+    color: #f9f9f9 !important;
+    border: 1px solid #444 !important;
+  }
+
+  body.dark-mode .btn {
+    background-color: #2a2a2a !important;
+    color: #ffffff !important;
+    border-color: #3a3a3a !important;
+  }
+
+  body.dark-mode .btn:hover {
+    background-color: #007bff !important;
+    color: #fff !important;
+  }
+
+  /* ========== MODO CLARO ========== */
+  body.light-mode {
+    background-color: #f9f9f9 !important;
+    color: #222 !important;
+  }
+
+  body.light-mode .card {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-color: #ddd !important;
+  }
+
+  body.light-mode .btn {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-color: #ccc !important;
+  }
+
+  body.light-mode .btn:hover {
+    background-color: #007bff !important;
+    color: #ffffff !important;
+    border-color: #007bff !important;
+  }
+
+  /* ========== UPLOAD FOTO ========== */
+  .upload-foto {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .foto-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid #ccc;
+  }
+
+  /* ========== AJUSTES ========== */
+  a.no-underline {
+    text-decoration: none !important;
+  }
+</style>

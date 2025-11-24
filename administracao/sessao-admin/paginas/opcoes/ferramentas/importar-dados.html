@@ -1,0 +1,243 @@
+
+   <style>
+    /* Estilos gerais */
+    body {
+        background-color: var(--bs-body-bg);
+        color: var(--bs-body-color);
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    .card {
+        border-radius: 10px;
+        margin-bottom: 20px;
+        background-color: var(--bs-card-bg);
+        color: var(--bs-body-color);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+
+    .card-header h4 {
+        font-weight: 600;
+    }
+
+    .alert a {
+        text-decoration: underline;
+    }
+
+    table {
+        background-color: var(--bs-table-bg);
+        color: var(--bs-body-color);
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    thead {
+        background-color: var(--bs-tertiary-bg);
+        color: var(--bs-body-color);
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: var(--bs-secondary-bg);
+    }
+
+    .table-actions i {
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .table-actions i:hover {
+        color: var(--bs-primary);
+    }
+
+    .upload-icon {
+        transition: 0.2s;
+    }
+
+    .upload-icon:hover {
+        color: var(--bs-primary);
+    }
+
+    /* Ajuste para modo escuro manual, se o tema não usar Bootstrap 5.3+ */
+    @media (prefers-color-scheme: dark) {
+        body {
+            background-color: #121212;
+            color: #e4e4e4;
+        }
+        .card {
+            background-color: #1e1e1e;
+            box-shadow: 0 2px 5px rgba(255,255,255,0.05);
+        }
+        table {
+            background-color: #1e1e1e;
+        }
+        thead {
+            background-color: #2b2b2b;
+        }
+        .table-hover tbody tr:hover {
+            background-color: #2d2d2d;
+        }
+
+    }
+</style>
+
+</head>
+<body>
+<div class="container-fluid p-0">
+
+    <!-- Cabeçalho -->
+    <div class="row mb-2 mb-xl-3">
+        <div class="col-auto d-sm-block">
+            <h3>Importar dados</h3>
+        </div>
+
+        <div class="col-auto ms-auto text-end mt-n1">
+            <button class="btn btn-primary shadow-sm" onclick="window.location.reload();">
+                <i data-feather="refresh-cw"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Importação para utilizadores -->
+    <div class="card flex-fill">
+        <div class="card-header">
+            <h4>Importação para utilizadores</h4>
+            <p>Quando clicar no botão <i class="text-primary" data-feather="upload"></i>, o sistema fará upload de um ficheiro CSV (Excel)
+                que irá inserir todas as informações actuais no banco de dados.</p>
+            <p>Este ficheiro contém todas as actividades do utilizador: dispositivo usado, IP, álbuns, faixas, pagamentos, entre outras.</p>
+
+            <div class="alert">
+                <div><strong>Atenção:</strong> A importação é feita para todos os utilizadores. 
+                    Certifique-se de que os dados estão totalmente actualizados antes de importar!
+                    Se tiver dúvidas, leia este artigo na <a href="../../pages/center-help.html" target="_blank">Central de Ajuda</a>.
+                </div>
+            </div>
+
+            <form class="row g-3" id="formUtilizadores">
+                <div class="input-group w-50">
+                    <input type="file" accept=".csv,.xlsx" class="form-control" id="fileUser" required>
+                    <button class="btn btn-outline-primary" type="submit">
+                        <i data-feather="upload" class="upload-icon"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Importação para funcionários -->
+    <div class="card flex-fill">
+        <div class="card-header">
+            <h4>Importação para funcionários</h4>
+            <p>Quando clicar no botão <i class="text-primary" data-feather="upload"></i>, o sistema fará upload de um ficheiro CSV (Excel)
+                que irá inserir todas as informações actuais no banco de dados.</p>
+            <p>Este formato contém todas as actividades do funcionário e informações básicas a avançadas.</p>
+
+            <div class="alert">
+                <div><strong>Atenção:</strong> A importação é feita para todos os funcionários. 
+                    Certifique-se de que os dados estão totalmente actualizados antes de importar!
+                    Se tiver dúvidas, leia este artigo na <a href="../../pages/center-help.html" target="_blank">Central de Ajuda</a>.
+                </div>
+            </div>
+
+            <form class="row g-3" id="formFuncionarios">
+                <div class="input-group w-50">
+                    <input type="file" accept=".csv,.xlsx" class="form-control" id="fileStaff" required>
+                    <button class="btn btn-outline-primary" type="submit">
+                        <i data-feather="upload" class="upload-icon"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabela de arquivos importados -->
+    <div class="card flex-fill">
+        <div class="card-header">
+            <h4>📋 Arquivos Importados Recentemente</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-borderless my-0 w-100" id="datatables-column-search-select-inputs">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nome do Arquivo</th>
+                        <th>Tamanho</th>
+                        <th>Data de Upload</th>
+                        <th>Tipo</th>
+                        <th class="text-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="fileTableBody">
+                    <tr>
+                <td>...</td>
+                <td>...</td>
+                <td>...</td>
+                <td>...</td>
+                <td>...</td>
+                <td class="table-actions text-center">
+                    <i data-feather="eye" title="Visualizar"></i>
+                    <i data-feather="trash-2" title="Eliminar" onclick="removeRow(this)"></i>
+                </td>
+            </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    feather.replace();
+
+    const fileTableBody = document.getElementById('fileTableBody');
+    const filesList = [];
+
+    // Função para adicionar arquivo na tabela
+    function addFileToTable(file, tipo) {
+        const index = filesList.length + 1;
+        const tamanho = (file.size / 1024).toFixed(2) + ' KB';
+        const data = new Date().toLocaleString();
+        const linha = `
+            <tr>
+                <td>${index}</td>
+                <td>${file.name}</td>
+                <td>${tamanho}</td>
+                <td>${data}</td>
+                <td>${tipo}</td>
+                <td class="table-actions text-center">
+                    <i data-feather="eye" title="Visualizar"></i>
+                    <i data-feather="trash-2" title="Eliminar" onclick="removeRow(this)"></i>
+                </td>
+            </tr>
+        `;
+        filesList.push({ nome: file.name, tipo, data });
+        if (filesList.length === 1) fileTableBody.innerHTML = "";
+        fileTableBody.insertAdjacentHTML('beforeend', linha);
+        feather.replace();
+    }
+
+    function removeRow(icon) {
+        const row = icon.closest('tr');
+        row.remove();
+        if (fileTableBody.children.length === 0) {
+            fileTableBody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">Nenhum arquivo importado ainda</td></tr>`;
+        }
+    }
+
+    // Listeners dos formulários
+    document.getElementById('formUtilizadores').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const file = document.getElementById('fileUser').files[0];
+        if (file) {
+            addFileToTable(file, 'Utilizadores');
+            e.target.reset();
+        }
+    });
+
+    document.getElementById('formFuncionarios').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const file = document.getElementById('fileStaff').files[0];
+        if (file) {
+            addFileToTable(file, 'Funcionários');
+            e.target.reset();
+        }
+    });
+</script>

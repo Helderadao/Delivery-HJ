@@ -1,0 +1,308 @@
+
+    <main class="content">
+        <div class="container-fluid p-0">
+            <section class="py-2">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-6 offset-xl-3 col-md-8 text col-12">
+                            <div class="text-center mt-2">
+                                <h1 class="mb-2">DeliveryHJ</h1>
+                                <p class="mb-2">
+                                    Aréa somente para funcionários com acesso permitido!
+                                </p>
+                                <h4>Seja bem vindo ao ADM de Wasomupfy!</h4>
+                                <br>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="alert alert-warning alert-dismissible col-sm-5 m-auto" role="alert">
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            <div class="alert-message">
+                                <p class="mb-0">
+                                    <strong><i data-feather="alert-triangle"></i> Aviso!</strong> Lorem ipsum
+                                    dolor sit amet consectetur adipisicing elit. Ullam, soluta. A, eos
+                                    molestiae. <a href='/docs-installation#drop-jquery'>these docs</a>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!--Pageheader end-->
+            <!--Sign in start-->
+            <div class="row">
+                <section>
+                    <div class="form">
+                        <div class="row justify-content-center">
+                            <div class="col-xl-5 col-lg-6 col-md-8 col-12">
+                                <div class="card shadow-sm mb-6">
+                                    <div class="card-body">
+                                        <form class="needs-validation mb-4" id="validation-form" novalidate>
+                                            <div class="tab-content">
+                                                <div class="mb-3 error-placeholder">
+                                                    <label for="first_name_employees" class="form-label">Primeiro
+                                                        nome <span class="text-danger">*</span>
+                                                    </label>
+                                                    <input type="text" minlength="8" maxlength="25"
+                                                        placeholder="Insira o primeiro nome" class="form-control"
+                                                        autocomplete="name" id="first_name_employees" autofocus
+                                                        name="first_name_employees" required="required">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="name_user_nickname_employees" class="form-label">Segundo
+                                                        nome <span class="text-muted">(opcional)</span>
+                                                    </label>
+                                                    <input type="text" minlength="8" maxlength="25"
+                                                        placeholder="Insira o segundo nome" class="form-control"
+                                                        autocomplete="additional-name" id="name_user_nickname_employees"
+                                                        name="second_name_employees">
+                                                </div>
+                                                <div class="mb-3 error-placeholder">
+                                                    <label for="email_employees" class="form-label">Email
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <input type="email" maxlength="60" placeholder="usuario@exemplo.com"
+                                                        class="form-control" autocomplete="email" id="email_employees"
+                                                        required="required" name="wizard-email">
+
+                                                </div>
+                                                <div class="mb-3 error-placeholder">
+                                                    <label class="form-label">Password
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div
+                                                        class="password-field position-relative input-group input-group-navbar">
+                                                        <input type="password" class="form-control fakePassword"
+                                                            size="20" autocomplete="new-password"
+                                                            placeholder="Insira a sua palavra-pass"
+                                                            name="password_employees" spellcheck="false"
+                                                            required="required" minlength="8" maxlength="60"
+                                                            id="password_employees" onkeyup="checkPasswordStrength()" />
+                                                        <button type="button" class="btn text-sm"
+                                                            onclick="togglePasswordVisibility()" id="mostrar"><i
+                                                                data-feather="eye"></i></button>
+                                                        <button type="button" class="btn text-sm"
+                                                            onclick="togglePasswordVisibility()" style="display: none;"
+                                                            id="mostrar1"><i data-feather="eye-off"></i></button>
+                                                    </div>
+                                                    <div id="password_strength" style="display: none;"></div>
+                                                </div>
+                                                <div class="mb-4 error-placeholder">
+                                                    <label class="form-label">Confirm Password
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <input type="password" class="form-control fakePassword" value=""
+                                                        size="20" autocomplete="off"
+                                                        placeholder="Confirma a sua palavra-pass"
+                                                        name="confirm_employees" spellcheck="false" required="required"
+                                                        minlength="8" maxlength="60" id="confirm_employees" />
+
+                                                </div>
+                                                <div class="mb-4 d-flex align-items-center justify-content-between">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" required
+                                                            id="rememberMeCheckbox" />
+                                                        <label class="form-check-label" for="rememberMeCheckbox">Lê os
+                                                            termos, e concordo.</label>
+                                                    </div>
+
+                                                    <div><a href="sign-in.html" class="text-primary">Já tem uma
+                                                            conta?</a>
+                                                    </div>
+                                                </div>
+                                                <div class="d-grid mt-3">
+                                                    <button class="btn btn-primary" type="submit">Iniciar
+                                                        sessão</button>
+                                                </div>
+                                            </div>
+
+                                        </form>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12 mb-2">
+                                            <div class="text-center">
+                                                <div class="mb-lg-0 text-body-tertiary">
+                                                    <span><a href="">Suporte</a> | </span>
+                                                    <span class="text-primary"><a href="#">Privacidade</a></span>
+                                                    | Visite site »
+                                                    <span class="text-primary"><a
+                                                            href='../../../New Version/index.html'>Wasom
+                                                            Upfy</a></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+        </section>
+        <!--Sign in end-->
+        </div>
+        </div>
+    </main>
+
+        
+<style>
+    .sidebar-content, .sidebar, .navbar{
+        display: none;
+    }
+</style>
+
+  <style>
+/* ========== BASE GERAL ========== */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ========== MODO ESCURO ========== */
+body.dark-mode {
+  background-color: #121212 !important;
+  color: #f1f1f1 !important;
+}
+
+body.dark-mode .card,
+body.dark-mode .list-group-item {
+  background-color: #1e1e1e !important;
+  color: #ffffff !important;
+  border-color: #333 !important;
+}
+
+body.dark-mode .card-header {
+  background-color: #232323 !important;
+  color: #fff !important;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background-color: #1a1a1a !important;
+  color: #f9f9f9 !important;
+  border: 1px solid #444 !important;
+}
+
+body.dark-mode .btn {
+  background-color: #2a2a2a !important;
+  color: #ffffff !important;
+  border-color: #3a3a3a !important;
+}
+
+body.dark-mode .btn:hover {
+  background-color: #007bff !important;
+  color: #fff !important;
+}
+
+/* ========== MODO CLARO ========== */
+body.light-mode {
+  background-color: #f9f9f9 !important;
+  color: #222 !important;
+}
+
+body.light-mode .card {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ddd !important;
+}
+
+body.light-mode .btn {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ccc !important;
+}
+
+body.light-mode .btn:hover {
+  background-color: #007bff !important;
+  color: #ffffff !important;
+  border-color: #007bff !important;
+}
+
+/* ========== UPLOAD FOTO ========== */
+.upload-foto {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.foto-preview {
+  width: 120px;
+  height: 120px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid #ccc;
+}
+
+/* ========== AJUSTES ========== */
+a.no-underline {
+  text-decoration: none !important;
+}
+  </style>
+
+    <script src="../js/app.js"></script>
+
+    <script>
+        // progressao de senha
+        function checkPasswordStrength() {
+            const password = document.getElementById("password_employees").value;
+            const strength = calculatePasswordStrength(password);
+            const progressBar = document.getElementById("password_strength");
+            progressBar.style.width = `${strength}%`;
+            progressBar.style.backgroundColor = getProgressBarColor(strength);
+        }
+        function calculatePasswordStrength(password) {
+            // Implement your password strength calculation logic here
+            // For simplicity, let's assume the strength is based on password length
+            return Math.min(password.length * 10, 100);
+        }
+        function getProgressBarColor(strength) {
+            if (strength >= 75) {
+                password_strength.style.display = "block";
+                return "green";
+            }
+            if (strength >= 45) {
+                password_strength.style.display = "block";
+                return "orange";
+            }
+            else if (strength >= 30) {
+                password_strength.style.display = "block";
+                return "red";
+            }
+        }
+        // botao de exibir, e esconder a palavra pass
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById("password_employees");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                mostrar.style.display = "none";
+                mostrar1.style.display = "block";
+
+            } else {
+                passwordInput.type = "password";
+                mostrar1.style.display = "none";
+                mostrar.style.display = "block";
+            }
+        }
+
+    </script>
+    <script>
+        // Obtenha o elemento de input de nome de usuário
+
+
+        // Adicione um ouvinte de evento para a submissão do formulário
+        function clickform() {
+            const usernameInput = document.getElementById('user_employees');
+            // Remova os espaços em branco no início e no final do valor de entrada
+            const trimmedValue = usernameInput.value.trim();
+
+            // Verifique se o valor começa com "@" e não contém espaços
+            if (!trimmedValue.startsWith('@') || trimmedValue.includes(' ')) {
+                event.preventDefault(); // Impede a submissão do formulário
+                alert('Digite um nome de usuário válido começando com "@" e sem espaços.');
+            }
+        };
+    </script>
+</body>
+
+</html>

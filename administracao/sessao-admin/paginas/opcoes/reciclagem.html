@@ -1,0 +1,167 @@
+<div class="row mb-2 mb-xl-3">
+  <div class="content-top col-auto d-sm-block">
+    <h1>Reciclagem</h1>
+    <p>Dados apagados recentemente. Serão eliminados permanentemente em até 30 dias.</p>
+  </div>
+
+  <div class="col-auto ms-auto text-end mt-n1">
+    <button class="btn shadow-sm" onclick="window.location.reload()"
+      style="background-color: white; color: black !important;">
+      <i class="align-middle" data-feather="refresh-cw"></i>
+    </button>
+  </div>
+</div>
+
+<!-- Cards -->
+<div class="row content-cards">
+  <div class="col-12 col-sm-6 col-xxl-3 d-flex">
+    <div class="card flex-fill card-dashboard">
+      <div class="card-body py-4">
+        <h3 class="mb-2">Administradores <span class="badge badge-soft-dark"
+            style="background-color: white; color: black !important;">12</span></h3>
+        <p class="mb-0">Contas de Administradores apagadas.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-xxl-3 d-flex">
+    <div class="card flex-fill card-dashboard">
+      <div class="card-body py-4">
+        <h3 class="mb-2">Restaurantes <span class="badge badge-soft-dark"
+            style="background-color: white; color: black !important;">5</span></h3>
+        <p class="mb-0">Contas de restaurantes apagadas.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-xxl-3 d-flex">
+    <div class="card flex-fill card-dashboard">
+      <div class="card-body py-4">
+        <h3 class="mb-2">Clientes <span class="badge badge-soft-dark"
+            style="background-color: white; color: black !important;">4</span></h3>
+        <p class="mb-0">Contas de clientes apagadas.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-xxl-3 d-flex">
+    <div class="card flex-fill card-dashboard">
+      <div class="card-body py-4">
+        <h3 class="mb-2">Entregadores <span class="badge badge-soft-dark"
+            style="background-color: white; color: black !important;">3</span></h3>
+        <p class="mb-0">Contas de entregadores apagadas.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tabela -->
+<div class="card flex-fill card-dashboard mt-4">
+  <div class="card-header" style="background-color: rgba(255, 255, 255, 0.048); color: white;">
+    <h4 class="card-title mb-0">Itens na Reciclagem</h4>
+  </div>
+  <div class="card-body">
+    <table id="datatables-column-search-select-inputs" class="table table-borderless my-0 w-100" style="color: white;">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Tipo</th>
+          <th>Nome / ID</th>
+          <th>Email</th>
+          <th>Data de Exclusão</th>
+          <th>Tempo Restante</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="recycle-table-body">
+        <!-- Exemplo de dados (depois vem do PHP) -->
+        <tr>
+          <td>001</td>
+          <td>Restaurante</td>
+          <td>Pizza do Zé</td>
+          <td>pizzadoze@mail.com</td>
+          <td>01/10/2025</td>
+          <td>2025-10-31</td>
+          <td>
+            <button class="btn btn-sm btn-success" onclick="restoreItem(this)">Restaurar</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteItem(this)">Excluir Agora</button>
+          </td>
+        </tr>
+        <tr>
+          <td>002</td>
+          <td>Cliente</td>
+          <td>Maria Cândida</td>
+          <td>maria@mail.com</td>
+          <td>03/10/2025</td>
+          <td>2025-10-31</td>
+          <td>
+            <button class="btn btn-sm btn-success" onclick="restoreItem(this)">Restaurar</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteItem(this)">Excluir Agora</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+<style>
+  * {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .content-top h1 {
+    font-weight: 600;
+  }
+
+  .card-dashboard {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    color: white;
+  }
+
+  table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .btn-success {
+    background-color: #198754 !important;
+    color: white !important;
+    border: none !important;
+  }
+
+  .btn-danger {
+    background-color: #dc3545 !important;
+    color: white !important;
+    border: none !important;
+  }
+
+  .btn-success:hover {
+    background-color: #157347 !important;
+  }
+
+  .btn-danger:hover {
+    background-color: #bb2d3b !important;
+  }
+
+  .badge {
+    border-radius: 8px;
+    padding: 4px 8px;
+  }
+
+  .table td, .table th {
+    vertical-align: middle;
+  }
+
+      body.dark-mode, input {
+        background-color: #1e1e1e !important;
+        color: #fff !important;
+        border: 1px solid #333 !important;
+    }
+</style>

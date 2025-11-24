@@ -1,0 +1,138 @@
+<div class="row mb-2 mb-xl-3">
+    <div class="content-top col-auto d-sm-block">
+        <h1>Controle de Páginas</h1>
+        <p>Gerencie a disponibilidade de páginas do site e do dashboard</p>
+    </div>
+
+</div>
+
+<div class="content-cards">
+
+    <!-- Controle de páginas do Site -->
+    <div class="row">
+        <div class="col-12 col-lg-6 d-flex">
+            <div class="card flex-fill card-dashboard">
+
+                <div class="card-header" style="background-color: rgba(255,255,255,0.048); color:white;">
+                    <h5 class="card-title mb-0">Páginas do Site</h5>
+                </div>
+                <div class="card-body">
+                    <form action="salvar-status-paginas.php" method="POST">
+                        <div class="mb-3">
+                            <label for="home" class="form-label">Home</label>
+                            <select name="home" id="home" class="form-select">
+                                <option value="ativa">Ativa</option>
+                                <option value="inacessivel">Inacessível</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="menu" class="form-label">Menu</label>
+                            <select name="menu" id="menu" class="form-select">
+                                <option value="ativa">Ativa</option>
+                                <option value="inacessivel">Inacessível</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="contato" class="form-label">Contato</label>
+                            <select name="contato" id="contato" class="form-select">
+                                <option value="ativa">Ativa</option>
+                                <option value="inacessivel">Inacessível</option>
+                            </select>
+                        </div>
+                        <hr>
+                        <div class="mb-3">
+                            <label for="todos_site" class="form-label">Status Geral do Site</label>
+                            <select name="todos_site" id="todos_site" class="form-select">
+                                <option value="ativado">Ativado</option>
+                                <option value="desativado">Desativado</option>
+                            </select>
+                        </div>
+                        <hr>
+
+                        <div class="d-grid mt-3">
+                            <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6 d-flex">
+            <div class="card flex-fill card-dashboard">
+                <div class="card-body">
+                    <!-- Controle de páginas do Dashboard -->
+                    <h5 class="card-title mb-3">Páginas do Dashboard</h5>
+                    <div class="mb-3">
+                        <label for="dashboard_home" class="form-label">Home</label>
+                        <select name="dashboard_home" id="dashboard_home" class="form-select">
+                            <option value="ativa">Ativa</option>
+                            <option value="inacessivel">Inacessível</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="dashboard_pedidos" class="form-label">Pedidos</label>
+                        <select name="dashboard_pedidos" id="dashboard_pedidos" class="form-select">
+                            <option value="ativa">Ativa</option>
+                            <option value="inacessivel">Inacessível</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="dashboard_financas" class="form-label">Finanças</label>
+                        <select name="dashboard_financas" id="dashboard_financas" class="form-select">
+                            <option value="ativa">Ativa</option>
+                            <option value="inacessivel">Inacessível</option>
+                        </select>
+                    </div>
+                    <hr>
+                    <div class="mb-3">
+                        <label for="todos_dashboard" class="form-label">Status Geral do Dashboard</label>
+                        <select name="todos_dashboard" id="todos_dashboard" class="form-select">
+                            <option value="ativado">Ativado</option>
+                            <option value="desativado">Desativado</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid mt-3">
+                        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                    </div>
+                    </form>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+
+    <div class="card col-12 col-lg-12 d-flex p-4">
+        <form action="" method="post" enctype="multipart/form-data" class="row g-3 needs-validation">
+
+            <div class="col-md-6">
+                <label for="nome_entregador" class="form-label">Nome da página</label>
+                <input type="text" minlength="3" maxlength="50" placeholder="Insira o nome da página"
+                    class="form-control" id="nome_entregador" name="nome" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Dashboard / Site</label>
+                <select class="form-control" name="status">
+                    <option>Dashboard</option>
+                    <option>Site</option>
+                </select>
+            </div>
+
+
+            <div class="col-12 text-left mt-4">
+                <button class="btn btn-primary w-25" type="submit">Cadastrar Entregador</button>
+            </div>
+        </form>
+    </div>
+
+
+</div>
+
+<!-- Feather Icons -->
+<script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+<script>
+    feather.replace()
+</script>

@@ -1,0 +1,208 @@
+<!-- ===== Página de Backup de Dados - Delivery HJ ===== -->
+<div class="row mb-2 mb-xl-3">
+  <div class="content-top col-auto d-sm-block">
+    <h1>Backup de Dados</h1>
+    <p>Faça cópias de segurança e gerencie seus arquivos de backup do Delivery HJ</p>
+  </div>
+
+  <div class="col-auto ms-auto text-end mt-n1">
+    <button class="btn shadow-sm" onclick="window.location.reload()" style="background-color: white; color: black !important;">
+      <i class="align-middle" data-feather="refresh-cw">&nbsp;</i>
+    </button>
+  </div>
+</div>
+
+<!-- Cards de Resumo -->
+<div class="row content-cards">
+  <div class="col-12 col-sm-6 col-xxl-3 d-flex">
+    <div class="card flex-fill card-dashboard">
+      <div class="card-body py-4">
+        <h3 class="mb-2">Último Backup</h3>
+        <p class="mb-0"><span id="ultimoBackup">20/10/2025</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-xxl-3 d-flex">
+    <div class="card flex-fill card-dashboard">
+      <div class="card-body py-4">
+        <h3 class="mb-2">Total de Backups</h3>
+        <p class="mb-0"><span id="totalBackups">4</span> arquivos salvos</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-xxl-3 d-flex">
+    <div class="card flex-fill card-dashboard">
+      <div class="card-body py-4">
+        <h3 class="mb-2">Espaço Usado</h3>
+        <p class="mb-0"><span id="espacoUsado">280 MB</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-xxl-3 d-flex">
+    <div class="card flex-fill card-dashboard">
+      <div class="card-body py-4">
+        <h3 class="mb-2">Status</h3>
+        <p class="mb-0"><span class="badge badge-green" style="background-color: rgb(0, 255, 0); color: black;">Ativo</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Botão Criar Backup -->
+<div class="text-end mt-3 mb-4">
+  <button class="btn btn-primary" onclick="gerarBackup()">Gerar Novo Backup</button>
+</div>
+
+<!-- Tabela de Backups -->
+<div class="card flex-fill card-dashboard mt-2">
+  <div class="card-header" style="background-color: rgba(255, 255, 255, 0.048); color: white;">
+    <h4 class="card-title mb-0">Backups Existentes</h4>
+  </div>
+  <div class="card-body">
+    <table id="datatables-column-search-select-inputs" class="table table-borderless my-0 w-100" style="color: white;">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nome do Arquivo</th>
+          <th>Data de Criação</th>
+          <th>Tamanho</th>
+          <th>Tipo</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="tabelaBackups">
+        <tr>
+          <td>001</td>
+          <td>backup_2025_10_15.zip</td>
+          <td>15/10/2025</td>
+          <td>65 MB</td>
+          <td>Automático</td>
+          <td>
+            <button class="btn btn-sm btn-light" onclick="baixarBackup()">Baixar</button>
+            <button class="btn btn-sm btn-warning" onclick="restaurarBackup()">Restaurar</button>
+            <button class="btn btn-sm btn-danger" onclick="excluirBackup()">Excluir</button>
+          </td>
+        </tr>
+        <tr>
+          <td>002</td>
+          <td>backup_2025_10_17.zip</td>
+          <td>17/10/2025</td>
+          <td>70 MB</td>
+          <td>Manual</td>
+          <td>
+            <button class="btn btn-sm btn-light" onclick="baixarBackup()">Baixar</button>
+            <button class="btn btn-sm btn-warning" onclick="restaurarBackup()">Restaurar</button>
+            <button class="btn btn-sm btn-danger" onclick="excluirBackup()">Excluir</button>
+          </td>
+        </tr>
+        <tr>
+          <td>003</td>
+          <td>backup_2025_10_19.zip</td>
+          <td>19/10/2025</td>
+          <td>75 MB</td>
+          <td>Automático</td>
+          <td>
+            <button class="btn btn-sm btn-light" onclick="baixarBackup()">Baixar</button>
+            <button class="btn btn-sm btn-warning" onclick="restaurarBackup()">Restaurar</button>
+            <button class="btn btn-sm btn-danger" onclick="excluirBackup()">Excluir</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Scripts Simulados -->
+<script>
+  function gerarBackup() {
+    alert("✅ Novo backup criado com sucesso!");
+  }
+
+  function baixarBackup() {
+    alert("⬇️ O backup será baixado em breve.");
+  }
+
+  function restaurarBackup() {
+    alert("♻️ O backup foi restaurado (simulação).");
+  }
+
+  function excluirBackup() {
+    if (confirm("Tem certeza que deseja excluir este backup permanentemente?")) {
+      alert("🗑️ Backup excluído com sucesso!");
+    }
+  }
+</script>
+
+<style>
+  * {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+
+  /* ======= BASE ======= */
+  .content-top h1 {
+    font-weight: 600;
+  }
+
+  .content-top p {
+    opacity: 0.9;
+  }
+
+  .btn-primary {
+    background-color: #007bff !important;
+    border: none !important;
+    color: white !important;
+  }
+
+  .btn-primary:hover {
+    background-color: #0056b3 !important;
+  }
+
+  .btn-warning {
+    background-color: #ffc107 !important;
+    color: black !important;
+  }
+
+  .btn-danger {
+    background-color: #dc3545 !important;
+    color: white !important;
+  }
+
+  /* ======= MODO ESCURO ======= */
+  body.dark-mode {
+    background-color: #121212;
+    color: #f5f5f5;
+  }
+
+  body.dark-mode .card-dashboard {
+    background-color: #1e1e1e !important;
+    border-color: #2c2c2c !important;
+  }
+
+  body.dark-mode table {
+    color: #fff !important;
+  }
+
+  /* ======= MODO CLARO ======= */
+  body.light-mode {
+    background-color: #f9f9f9;
+    color: #000;
+  }
+
+  body.light-mode .card-dashboard {
+    background-color: #fff !important;
+    border-color: #ddd !important;
+  }
+
+  body.light-mode table {
+    color: #000 !important;
+  }
+
+     body.dark-mode, input {
+        background-color: #1e1e1e !important;
+        color: #fff !important;
+        border: 1px solid #333 !important;
+    }
+</style>
